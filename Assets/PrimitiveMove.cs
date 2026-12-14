@@ -6,15 +6,15 @@ public class PrimitiveMove : MonoBehaviour //this incorporates the name we gave 
 {
     InputAction moveAction; //create a new InputAction object called moveAction
     int bobsAge; //basic variable example
-    public Transform enemy;
-    public Transform redport;
-    public Transform BlueBoard;
+  //  public Transform enemy;
+  //  public Transform redport;
+   // public Transform BlueBoard;
         // public means you can access it outside of the script
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        Debug.Log("this is a message from start");
-        bobsAge = 27 + 10;
+       // Debug.Log("this is a message from start");
+       // bobsAge = 27 + 10;
 
         //"plug in" our local InputAction object into the default move input
         //we have to make sure this FindAction() is used inside of setup
@@ -47,20 +47,20 @@ public class PrimitiveMove : MonoBehaviour //this incorporates the name we gave 
             //that this script is attached to
             transform.position += new Vector3(rawMove.x, 0f, rawMove.y);
         }
-        if (transform.position == enemy.position) {
-            Debug.Log("dkjfhdkejhfehfdjk");
-            transform.position = new Vector3(18, 1, 7);
+     //   if (transform.position == enemy.position) {
+       //     Debug.Log("dkjfhdkejhfehfdjk");
+       //     transform.position = new Vector3(18, 1, 7);
             //Destroy(enemy.gameObject);
-            enemy.position = new Vector3(500, 500, 500);
-        }
+        //    enemy.position = new Vector3(500, 500, 500);
+       // }
        // for (int i = 0; i < 15; i++)
        //{
 
-            if (transform.position + new Vector3(0f, -1, 0) == BlueBoard.position)
-            {
-                Debug.Log("instanttransmission");
-                transform.position = BlueBoard.position + new Vector3(0f, 1f, 0f);
-            }
+          //  if (transform.position + new Vector3(0f, -1, 0) == BlueBoard.position)
+          //  {
+          //      Debug.Log("instanttransmission");
+           //     transform.position = BlueBoard.position + new Vector3(0f, 1f, 0f);
+          //  }
        // }
     
     }

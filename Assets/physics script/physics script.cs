@@ -10,7 +10,7 @@ public class physicsscript : MonoBehaviour
     void Start()
     {
         moveAction = InputSystem.actions.FindAction("Move");
-        lookAction = InputSystem.actions.FindAction("Look");
+       lookAction = InputSystem.actions.FindAction("Look");
     }
 
     // Update is called once per frame
@@ -22,11 +22,11 @@ public class physicsscript : MonoBehaviour
 
         GetComponent<Rigidbody>().AddRelativeForce(directionMove);
 
-        //   Vector2 rawLook = lookAction.ReadValue<Vector2>();
-        // Debug.Log("Raw move input= " + rawLook);// to show it in console
+         Vector2 rawLook = lookAction.ReadValue<Vector2>();
+        Debug.Log("Raw move input= " + rawLook);// to show it in console
 
-        //        Vector3 look = new Vector3(rawLook.y, rawLook.x, 0f);
-        //      transform.Rotate(look);
+               Vector3 look = new Vector3(rawLook.y, rawLook.x, 0f);
+        transform.Rotate(look);
     }
 
     void Update()

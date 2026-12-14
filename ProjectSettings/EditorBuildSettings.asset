@@ -5,7 +5,13 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 0
+  - enabled: 1
+    path: Assets/Scenes/project/MENUGD205.unity
+    guid: 5b7a3c6c977f5324b9c8aa1368edaf06
+  - enabled: 1
+    path: Assets/Scenes/project/charactersetup205 project.unity
+    guid: ac51371a802e0f34999ec5fcd2f3a833
+  - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
