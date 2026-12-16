@@ -4,10 +4,11 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal.Internal;
+using UnityEngine.SceneManagement;
 
 public class newPlayer : MonoBehaviour
 {
-    [SerializeField] private float moveSpeed = 10f;
+    [SerializeField] private float moveSpeed = 10f; 
     [SerializeField] private float jumpForce = 7f;
     [SerializeField] private float Gravity = 20.0f;
     [SerializeField] private float LookSensitivity = 0.2f;
@@ -20,11 +21,13 @@ public class newPlayer : MonoBehaviour
     private float currentMoveSpeed = 0.0f;
     private Vector3 moveDirection = Vector3.zero;
     private float lookAngle = 0.0f;
+    public GameObject Enemy;
+    public bool canAttack; // allows player to attack nearby enemies 
 
-
+    Vector3 offset;
     private Rigidbody rb;
     //private Vector2 moveInput;
-    private float speed = 3f;
+    //private float speed = 3f;
 
     private void Awake()
     {
@@ -49,10 +52,74 @@ public class newPlayer : MonoBehaviour
 
         if (!characterController.isGrounded)
             hasjumped = false;
-        
+
         HandleMovement(moveVector);
         HandleLooking(mouseDelta);
 
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard != null)
+            if (keyboard.eKey.wasPressedThisFrame && canAttack)
+            {
+                Enemyscript enemyScript = Enemy.GetComponent<Enemyscript>();
+
+                // Upon attacking, destroy nearbyEnemy if there is currently a reference to it 
+                if (Enemy != null)
+                {
+                    enemyScript.DamageTaken(10);
+                    if (Enemy.GetComponent<Enemyscript>().health > 0)
+                    {
+                        Enemy.GetComponent<Enemyscript>().DamageTaken(10);
+                    }
+                    else
+                    {
+                        Destroy(Enemy);
+                    }
+
+                }
+
+
+
+                if (keyboard.tKey.wasPressedThisFrame)
+                {
+                    ResetTheGame();
+                }
+            }
+      /*  if (keyboard != null)
+        {
+            if (keyboard.Input.GetButtonDown("Sarcasm") && canAttack)
+            {
+                Enemyscript enemyScript = Enemy.GetComponent<Enemyscript>();
+
+                // Upon attacking, destroy nearbyEnemy if there is currently a reference to it 
+                if (Enemy != null)
+                {
+                    enemyScript.DamageTaken(10);
+                    if (Enemy.GetComponent<Enemyscript>().health > 0)
+                    {
+                        Enemy.GetComponent<Enemyscript>().DamageTaken(10);
+                    }
+                    else
+                    {
+                        Destroy(Enemy);
+                    }
+
+                }
+            }
+        }*/
+
+
+
+        if (keyboard.zKey.wasPressedThisFrame)
+        {
+            offset = mainCamera.transform.localPosition;
+            mainCamera.transform.parent = null;
+        }
+
+        if (keyboard.zKey.wasReleasedThisFrame)
+        {
+            mainCamera.transform.parent = transform;
+            mainCamera.transform.localPosition = offset;
+        }
     }
 
     private void HandleMovement(Vector2 moveVector){
@@ -113,6 +180,13 @@ public class newPlayer : MonoBehaviour
         transform.rotation *= Quaternion.Euler(0, mouseDelta.x * LookSensitivity, 0);
 
     }
+
+    private void ResetTheGame()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+
 }
 
 
